@@ -1,0 +1,32 @@
+<Window x:Class="TotalCommander.App.Views.RenameTabDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:TotalCommander.App.Models"
+        Title="Rename / Lock Tab" Height="220" Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Tab Title:" Margin="0,0,0,5"/>
+        <TextBox Grid.Row="1" x:Name="TitleTextBox" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="2" Text="Lock Mode:" Margin="0,0,0,5"/>
+        <ComboBox Grid.Row="3" x:Name="LockModeComboBox" Margin="0,0,0,15">
+            <ComboBoxItem Content="None" Tag="None"/>
+            <ComboBoxItem Content="Fully Locked" Tag="FullyLocked"/>
+            <ComboBoxItem Content="Navigation Allowed" Tag="NavigationAllowed"/>
+        </ComboBox>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="75" Margin="0,0,5,0" IsDefault="True" Click="OK_Click"/>
+            <Button Content="Cancel" Width="75" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
